@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://skolfie.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/sv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/how-it-works.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/how-it-works.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/how-it-works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/how-it-works.html"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/sv/how-it-works.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/how-it-works.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/how-it-works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/how-it-works.html"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/schools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/schools.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/schools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/schools.html"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/sv/schools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/schools.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/schools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/schools.html"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/sv/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://skolfie.com/sv/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skolfie.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skolfie.com/contact.html"/>
+  </url>
+</urlset>

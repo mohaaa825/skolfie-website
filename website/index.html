@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skolfie · AI detector for schools</title>
+<meta name="description" content="Paste in an essay and see which parts look AI-written, and why. Made for teachers in Sweden. You decide what happens next.">
+<meta property="og:title" content="Skolfie · AI detector for schools">
+<meta property="og:description" content="Paste in an essay and see which parts look AI-written, and why. Made for teachers in Sweden. You decide what happens next.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FDFCFC">
+<link rel="icon" href="favicon.ico?v=15428f17" sizes="any">
+<link rel="icon" href="assets/icon.svg?v=3dc5c473" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2f4c912c">
+<link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://skolfie.com/">
+<link rel="alternate" hreflang="en" href="https://skolfie.com/">
+<link rel="alternate" hreflang="sv" href="https://skolfie.com/sv/">
+<link rel="alternate" hreflang="x-default" href="https://skolfie.com/">
+<meta property="og:url" content="https://skolfie.com/">
+<meta property="og:image" content="https://skolfie.com/assets/photos/hero-pastel.jpg">
+<meta property="og:site_name" content="Skolfie">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Skolfie", "url": "https://skolfie.com/", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "Organization", "name": "Skolfie", "url": "https://skolfie.com/", "logo": "https://skolfie.com/assets/logo-512.png", "email": "info@skolfie.se"}]</script>
+<link rel="stylesheet" href="styles.css?v=db2f6f3b">
+<script src="config.js?v=37ae840d" defer></script>
+<script src="main.js?v=23018e36" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="nav__in">
+<a class="nav__logo" href="/"><img src="assets/logo.svg?v=d2350a08" alt="Skolfie" width="95" height="28"></a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<ul class="nav__links" id="nav-links">
+<li><a href="/how-it-works.html">How it works</a></li>
+<li><a href="/schools.html">For schools</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/contact.html">Contact</a></li>
+<li><a class="pill line small js-app" href="/contact.html" hidden>Open the checker</a></li>
+<li><a class="nav__lang" href="/sv/" hreflang="sv" lang="sv">SV</a></li>
+<li><a class="pill small" href="/contact.html">Get in touch</a></li>
+</ul>
+</div>
+</header>
+<main id="main">
+<section class="hx">
+<div class="hx__copy">
+<h1>A second reading for every essay.</h1>
+<p class="sub">Skolfie marks the passages in a student text that read like AI writing, explains why in plain words, and says so when it cannot tell.</p>
+<div class="actions"><a class="pill" href="/schools.html">Skolfie for your school</a><a class="arrow" href="#what">What it is</a></div>
+<dl class="facts">
+<div><dt>99.9%</dt><dd>of AI-written essays caught</dd></div>
+<div><dt>13</dt><dd>in 10,000 student essays wrongly flagged</dd></div>
+<div><dt>0</dt><dd>outside AI services read the text</dd></div>
+</dl>
+<p class="hx__links"><a href="/how-it-works.html">How it works</a><a href="/how-it-works.html#limits">Limits</a><a href="/privacy.html">Privacy</a><a href="#faq">FAQ</a></p>
+</div>
+<div class="hx__art"><video class="bg" muted loop playsinline preload="auto" disableremotePlayback poster="assets/photos/hero-pastel.jpg" width="1280" height="754" aria-hidden="true"><source src="assets/video/hero-pastel.webm" type="video/webm"><source src="assets/video/hero-pastel.mp4" type="video/mp4"></video><div class="hx__stage"><div class="checker" id="checker" data-state="input">
+<div class="checker__head"><b>Check a text for AI patterns</b><span class="soft">Example · made-up texts</span></div>
+<div class="checker__input">
+<label class="sr-only" for="ck-text">Text to check</label>
+<textarea id="ck-text" spellcheck="false" placeholder="Paste an essay in Swedish or English here, or pick an example below."></textarea>
+<div class="checker__ex"><span>Try an example:</span><button type="button" class="ex" data-sample="review">Student essay</button><button type="button" class="ex" data-sample="history">AI-like essay</button><button type="button" class="ex" data-sample="climate">Mixed</button><button type="button" class="ex" data-sample="reflection">Too short</button></div>
+</div>
+<div class="checker__result" hidden>
+<div class="checker__doc"><small></small><div class="checker__text"></div><span class="scan" aria-hidden="true"></span></div>
+<div class="checker__side" aria-live="polite"></div>
+</div>
+<div class="checker__foot"><span class="checker__count">0 words</span><button type="button" class="ghost" id="ck-reset" hidden>Try another text</button><button type="button" class="pill small" id="ck-go">Read text</button></div>
+</div>
+<script type="application/json" id="ck-samples">{"climate": {"meta": "Climate essay · Year 9 · excerpt of 412 words · made-up sample", "paras": ["Last summer I noticed the heat myself. We swam in the lake in May, and my grandmother said that never happened when she was young. She grew up near Örebro and remembers snow in April.", "<mark>Climate change represents one of the most complex challenges of our time, affecting societies on multiple interconnected levels.<\/mark> Scientists agree that emissions have to come down, but I don't think most people at my school know what that means for them.", "<mark>In conclusion, it is crucial that we collectively take responsibility to ensure a sustainable future for generations to come.<\/mark>"], "reasons": [["Paragraph 1", "Personal detail and a varied rhythm."], ["Marked passages", "Very even sentence lengths and general phrases, such as “complex challenges” and “ensure a sustainable future”."]], "next": "Ask the student how they wrote the marked passages. Not proof.", "chip": "<span class=\"state\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 1.5a6.5 6.5 0 0 1 0 13Z\" fill=\"currentColor\"/><\/svg>Mixed patterns<\/span>", "state": "mixed"}, "review": {"meta": "Book review · Year 8 · excerpt of 356 words · made-up sample", "paras": ["I didn't want to read Of Mice and Men because it looked boring, and short books are usually the worst ones. Then George and Lennie got to the ranch and I couldn't stop. Curley is so annoying. I kept waiting for someone to tell him off.", "The ending made me angry at first. Why did George have to do it? My mum said it was mercy, I'm still not sure I agree."], "reasons": [["Rhythm", "Sentence lengths vary a lot, from four words to thirty."], ["Voice", "Personal reactions, questions and everyday words throughout."]], "next": "No action needed. Skolfie never confirms that a text is human.", "chip": "<span class=\"state\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><\/svg>Mostly human-like patterns<\/span>", "state": "human"}, "history": {"meta": "History essay · Upper secondary · excerpt of 640 words · made-up sample", "paras": ["<mark>The Industrial Revolution marked a pivotal turning point in human history, fundamentally transforming the way societies lived and worked.<\/mark> <mark>Originating in Britain in the late eighteenth century, it was driven by a combination of technological innovation, natural resources and expanding markets.<\/mark>", "<mark>Furthermore, the rapid growth of cities brought both opportunities and challenges, reshaping social structures in profound ways.<\/mark>"], "reasons": [["Rhythm", "Almost every sentence has the same length and shape."], ["Wording", "Many general phrases, such as “pivotal turning point” and “in profound ways”, and little personal voice."]], "next": "Talk with the student about how the text was written. Not grounds for a grade or a sanction.", "chip": "<span class=\"state dark\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"currentColor\"/><\/svg>Patterns common in AI text<\/span>", "state": "ai"}, "reflection": {"meta": "Lab reflection · Year 7 · 24 words · made-up sample", "paras": ["We did the plant experiment today. Ours grew the most because it stood by the window. Next time I want to try less water."], "reasons": [["Length", "24 words. Skolfie needs at least 30 words, and texts under 150 words get a warning."]], "next": "Read it yourself. Nothing is wrong with the text.", "chip": "<span class=\"state dash\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2.5\"/><\/svg>Not enough to say<\/span>", "state": "unsure"}, "_chips": {"human": "<span class=\"state\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><\/svg>Mostly human-like patterns<\/span>", "ai": "<span class=\"state dark\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"currentColor\"/><\/svg>Patterns common in AI text<\/span>", "mixed": "<span class=\"state\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 1.5a6.5 6.5 0 0 1 0 13Z\" fill=\"currentColor\"/><\/svg>Mixed patterns<\/span>", "unsure": "<span class=\"state dash\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2.5\"/><\/svg>Not enough to say<\/span>"}}</script></div></div>
+</section>
+<section class="sec sec--mist" id="what"><div class="sec__in">
+<div class="sec__head"><div><h2>What is Skolfie, and should you use one?</h2></div><div class="sec__side"><a class="pill" href="/contact.html">Get in touch</a></div></div>
+<div class="fold"><section class="fold__p is-open" data-i="1">
+<button type="button" class="fold__tab" aria-expanded="true" aria-controls="fold-1"><span class="fold__n">01</span><span class="fold__t">AI writing has patterns</span></button>
+<div class="fold__c" id="fold-1">
+<figure class="fold__media"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/yard-june.jpg" width="1000" height="714" aria-hidden="true"><source src="assets/video/yard-june.webm" type="video/webm"><source src="assets/video/yard-june.mp4" type="video/mp4"></video></figure>
+<div class="fold__text"><span class="fold__n">01</span><h3>AI writing has patterns</h3><p>Text written by AI tends to keep an even rhythm, choose the expected word and lean on general phrases. Students write in their own voice: uneven, specific, sometimes messy. Those differences can be measured.</p><button type="button" class="pill small fold__next" data-next="2">Next</button></div>
+</div>
+</section><section class="fold__p" data-i="2">
+<button type="button" class="fold__tab" aria-expanded="false" aria-controls="fold-2"><span class="fold__n">02</span><span class="fold__t">Skolfie points to them</span></button>
+<div class="fold__c" id="fold-2" hidden>
+<figure class="fold__media"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/classroom-morning.jpg" width="720" height="840" aria-hidden="true"><source src="assets/video/classroom-morning.webm" type="video/webm"><source src="assets/video/classroom-morning.mp4" type="video/mp4"></video></figure>
+<div class="fold__text"><span class="fold__n">02</span><h3>Skolfie points to them</h3><p>Skolfie reads a text in several ways and marks the passages that stand out, with the reasons in plain words. When a text is too short or unusual, it says so instead of guessing.</p><button type="button" class="pill small fold__next" data-next="3">Next</button></div>
+</div>
+</section><section class="fold__p" data-i="3">
+<button type="button" class="fold__tab" aria-expanded="false" aria-controls="fold-3"><span class="fold__n">03</span><span class="fold__t">You make the call</span></button>
+<div class="fold__c" id="fold-3" hidden>
+<figure class="fold__media"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/marking-evening.jpg" width="1000" height="714" aria-hidden="true"><source src="assets/video/marking-evening.webm" type="video/webm"><source src="assets/video/marking-evening.mp4" type="video/mp4"></video></figure>
+<div class="fold__text"><span class="fold__n">03</span><h3>You make the call</h3><p>A result is a basis for a conversation with the student, next to drafts, notes and what you know about their writing. It is never proof, and never grounds for a grade or a sanction on its own.</p><a class="pill small" href="/how-it-works.html">How it works</a></div>
+</div>
+</section></div>
+</div></section>
+<section class="sec "><div class="sec__in">
+<div class="sec__head"><div><h2>Reasons, not a red percentage.</h2></div><p class="sec__lead">Skolfie doesn’t just give an answer. It shows which passages stand out, why, and where the reading is weaker.</p></div>
+<div class="pcards">
+<article class="pcard anim">
+<div class="pcard__stage"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/bike-stand-october.jpg" width="720" height="840" aria-hidden="true"><source src="assets/video/bike-stand-october.webm" type="video/webm"><source src="assets/video/bike-stand-october.mp4" type="video/mp4"></video><div class="mini mini--doc"><small>Marked passages</small>
+<p>The book was good and I liked the ending. <mark class="mk">Moreover, it offers a profound exploration of identity.</mark> I cried a bit at the end, not going to lie.</p></div></div>
+<div class="pcard__txt"><h3>Passages</h3><p>Long texts are read in parts, so a text that is partly AI can get a Mixed result with the passages marked.</p></div>
+</article>
+<article class="pcard anim">
+<div class="pcard__stage"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/way-home-january.jpg" width="720" height="840" aria-hidden="true"><source src="assets/video/way-home-january.webm" type="video/webm"><source src="assets/video/way-home-january.mp4" type="video/mp4"></video><div class="mini mini--list"><small>Reasons</small>
+<ol><li><b>Rhythm</b>Almost every sentence has the same length.</li><li><b>Wording</b>General phrases, such as “in profound ways”.</li><li><b>Voice</b>Little personal detail anywhere.</li></ol></div></div>
+<div class="pcard__txt"><h3>Reasons</h3><p>Every result comes with the traits behind it, in words a teacher can use with a student.</p></div>
+</article>
+<article class="pcard anim">
+<div class="pcard__stage"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/schoolyard-autumn.jpg" width="1280" height="712" aria-hidden="true"><source src="assets/video/schoolyard-autumn.webm" type="video/webm"><source src="assets/video/schoolyard-autumn.mp4" type="video/mp4"></video><div class="mini mini--warn"><small>Warning</small>
+<span class="state dash"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5"/></svg>Not enough to say</span><p><b>Take extra care.</b> Detectors flag essays by English learners more often. Look at other evidence first.</p></div></div>
+<div class="pcard__txt"><h3>Warnings</h3><p>Short texts, other languages and hidden characters get a clear warning next to the result.</p></div>
+</article>
+</div>
+</div></section>
+<section class="sec sec--mist"><div class="sec__in">
+<div class="sec__head"><div><h2>Built to be careful.</h2></div><p class="sec__lead">There are many AI detectors. Skolfie is built for schools: it shows its working and leaves the decision with the teacher.</p></div>
+<ol class="prin"><li class="prin__i reveal"><span class="prin__n">01</span><h3>Shows its working</h3><p>Marks the passages and traits behind a result, not just a score.</p></li><li class="prin__i reveal"><span class="prin__n">02</span><h3>Says when it cannot tell</h3><p>“Not enough to say” is a normal result, not an error.</p></li><li class="prin__i reveal"><span class="prin__n">03</span><h3>Careful by default</h3><p>Tuned to avoid flagging honest work, even if that means sometimes missing AI text.</p></li><li class="prin__i reveal"><span class="prin__n">04</span><h3>No outside AI services</h3><p>Texts are read by models that run inside Skolfie, not by ChatGPT, Gemini or Claude.</p></li><li class="prin__i reveal"><span class="prin__n">05</span><h3>Swedish and English</h3><p>Skolfie reads texts in Swedish and English. Other languages get a warning instead of a guess.</p></li><li class="prin__i reveal"><span class="prin__n">06</span><h3>Ends with a next step</h3><p>Each result suggests what to do: often, a short talk with the student.</p></li></ol>
+</div></section>
+<section class="sec " id="how"><div class="sec__in">
+<div class="sec__head"><div><h2>Paste. Read. Talk.</h2></div></div>
+<div class="stepper" id="stepper">
+<div class="stepper__stage"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/winter-evening.jpg" width="1280" height="712" aria-hidden="true"><source src="assets/video/winter-evening.webm" type="video/webm"><source src="assets/video/winter-evening.mp4" type="video/mp4"></video>
+<div class="mini mini--app" data-step="1" aria-hidden="true">
+<div class="mini__bar"><i></i><i></i><i></i><span>Skolfie</span></div>
+<div class="mini__l mini__l--1"><div class="mini__paste"><span class="type">Last summer I noticed the heat myself. We swam in the lake in May, and my grandmother said that never happened when she was young.</span><span class="caret"></span></div><div class="mini__btn"><span>Read text</span></div></div>
+<div class="mini__l mini__l--2"><div class="mini__parts"><i></i><i></i><i></i><i></i><i></i></div><p>Reading part <b class="count">1</b> of 5</p><span class="scan"></span></div>
+<div class="mini__l mini__l--3"><p>Last summer I noticed the heat myself… <mark class="mk">Climate change represents one of the most complex challenges of our time.</mark></p><span class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg>Mixed patterns</span></div>
+<div class="mini__l mini__l--4"><p class="say">“How did you work on the second paragraph?”</p><ul><li>Read it yourself first</li><li>Ask about the marked passages</li><li>Look at drafts and notes</li></ul></div>
+</div>
+</div>
+<ol class="steps2"><li class="step is-on"><button type="button" aria-expanded="true" data-step="1"><span class="step__n">01</span><span class="step__t">Paste a text</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="step__d"><p>Copy an essay or assignment in Swedish or English into Skolfie. Under 150 words the result comes with a warning; under 30, there is no result.</p><span class="step__bar"><i></i></span></div></li><li class="step"><button type="button" aria-expanded="false" data-step="2"><span class="step__n">02</span><span class="step__t">Skolfie reads it</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="step__d"><p>Skolfie reads the text in several ways, part by part.</p><span class="step__bar"><i></i></span></div></li><li class="step"><button type="button" aria-expanded="false" data-step="3"><span class="step__n">03</span><span class="step__t">See the result</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="step__d"><p>One of four plain-language results, with the passages that stand out marked.</p><span class="step__bar"><i></i></span></div></li><li class="step"><button type="button" aria-expanded="false" data-step="4"><span class="step__n">04</span><span class="step__t">Talk with the student</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="step__d"><p>Use the marked passages to ask how the text was written. You decide what happens next.</p><span class="step__bar"><i></i></span></div></li></ol>
+</div>
+</div></section>
+<section class="sec sec--mist"><div class="sec__in">
+<div class="sec__head"><div><h2>Made for teachers and school leaders.</h2></div><p class="sec__lead">Skolfie is made for schools in Sweden and reads texts in Swedish and English, with an agreement in place before any student text is read.</p></div>
+<div class="who">
+<article class="whoc"><figure><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/yard-june.jpg" width="1000" height="714" aria-hidden="true"><source src="assets/video/yard-june.webm" type="video/webm"><source src="assets/video/yard-june.mp4" type="video/mp4"></video></figure><div><h3>For teachers</h3><p>Paste an essay, see what stands out and why, and use it to start a conversation, not to end one.</p><a class="arrow" href="/how-it-works.html">How it reads</a></div></article>
+<article class="whoc"><figure><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/classroom-morning.jpg" width="720" height="840" aria-hidden="true"><source src="assets/video/classroom-morning.webm" type="video/webm"><source src="assets/video/classroom-morning.mp4" type="video/mp4"></video></figure><div><h3>For school leaders</h3><p>A consistent, documented way to handle AI questions, with a data processing agreement and servers in the EU.</p><a class="arrow" href="/schools.html">For schools</a></div></article>
+</div>
+</div></section>
+<section class="sec " id="faq"><div class="sec__in">
+<div class="sec__head"><div><h2>Questions from teachers.</h2></div></div>
+<div class="faq"><details><summary>Can a Skolfie result prove that a student used AI?</summary><div><p>No. No AI detector can. A result is a basis for a conversation with the student, next to drafts, notes and what you know about their writing.</p></div></details><details><summary>How accurate is it?</summary><div><p>In our tests, Skolfie caught 99.9% of AI-written essays and wrongly flagged 13 in 10,000 essays written by students. No result is proof on its own: it is a basis for a conversation.</p></div></details><details><summary>Does it work for texts in Swedish?</summary><div><p>Yes. Skolfie reads texts in both Swedish and English. Texts in other languages get a warning instead of a result.</p></div></details><details><summary>Where are student texts processed?</summary><div><p>Only on servers in the EU, under a data processing agreement signed with each school. Texts are never sent to outside AI services.</p></div></details><details><summary>Can I try it on my own text here?</summary><div><p>Not on this page. The example above uses made-up texts, so no student text is ever pasted into a public website. Teachers use Skolfie itself through their school.</p></div></details></div>
+</div></section>
+<section class="closing"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="assets/photos/winter-evening.jpg" width="1280" height="712" aria-hidden="true"><source src="assets/video/winter-evening.webm" type="video/webm"><source src="assets/video/winter-evening.mp4" type="video/mp4"></video><div><h2>Read the next essay together.</h2><p>Tell us about your school. We reply in person.</p><a class="pill light" href="/contact.html">Get in touch</a></div></section>
+</main>
+<footer class="foot">
+<div class="foot__in">
+<div><img src="assets/logo.svg?v=d2350a08" alt="Skolfie" width="88" height="26"><p>A second reading for student texts. A basis for the conversation, not proof.</p></div>
+<div><b>Product</b><ul><li><a href="/how-it-works.html">How it works</a></li><li><a href="/how-it-works.html#results">Result states</a></li><li><a href="/how-it-works.html#limits">Limits</a></li></ul></div>
+<div><b>Schools</b><ul><li><a href="/schools.html">For schools</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+<div><b>Sweden</b><ul><li><span class="js-clock">--:--</span> local time</li><li>Swedish and English texts</li><li><a href="mailto:info@skolfie.se">info@skolfie.se</a></li></ul></div>
+</div>
+<div class="giant" aria-hidden="true"><img src="assets/logo.svg?v=d2350a08" alt="" width="820" height="242" loading="lazy"></div>
+<div class="legal"><span>© <span class="js-year">2026</span> Skolfie</span></div>
+</footer>
+</body>
+</html>
