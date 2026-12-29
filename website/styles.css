@@ -544,7 +544,9 @@ mark.mk.on, .anim.in mark.mk { background-size: 100% 100%; border-bottom-color: 
 .mini ol li { border-top: 1px solid var(--line); padding-top: 8px; font-size: 13.5px; }
 .mini ol li b { display: block; font-weight: 500; font-size: 13px; color: var(--zinc); }
 .mini--warn { display: grid; gap: 10px; }
-.anim .mini ol li, .anim .mini--warn > * { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+.anim .mini ol li, .anim .mini--warn > * { transition: opacity .5s ease, transform .5s ease; }
+/* Hidden only while the script is running, so the cards can be read without it. */
+.js .anim:not(.in) .mini ol li, .js .anim:not(.in) .mini--warn > * { opacity: 0; transform: translateY(8px); }
 .anim.in .mini ol li, .anim.in .mini--warn > * { opacity: 1; transform: none; }
 .anim.in .mini ol li:nth-child(2), .anim.in .mini--warn > :nth-child(3) { transition-delay: .2s; }
 .anim.in .mini ol li:nth-child(3) { transition-delay: .4s; }
@@ -666,4 +668,19 @@ mark.mk.on, .anim.in mark.mk { background-size: 100% 100%; border-bottom-color: 
     -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: shine 1.6s linear infinite;
   }
+}
+
+/* ---------- JavaScript turned off: show what the buttons would open ---------- */
+@media (scripting: none) {
+  .fold { flex-direction: column; min-height: 0; }
+  .fold__p, .fold__p.is-open { flex: none; }
+  .fold__tab, .fold__next { display: none; }
+  .fold__c[hidden] { display: grid; }
+}
+@media (scripting: none) and (max-width: 880px) {
+  .nav { position: static; padding-top: 12px; }
+  main { padding-top: 0; }
+  .nav__toggle { display: none; }
+  .nav__in { flex-wrap: wrap; }
+  .nav__links { display: flex; position: static; flex-basis: 100%; flex-flow: row wrap; align-items: center; column-gap: 18px; }
 }

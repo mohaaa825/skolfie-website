@@ -476,14 +476,18 @@
       copyBtn.addEventListener("click", function () {
         var text = outText.textContent;
         var done = function () { copyBtn.textContent = T("Copied", "Kopierat"); setTimeout(function () { copyBtn.textContent = T("Copy text", "Kopiera text"); }, 2000); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () {});
-        } else {
+        // Without clipboard access, select the text so it can be copied by hand.
+        var select = function () {
           var r = document.createRange();
           r.selectNodeContents(outText);
           var s = window.getSelection();
           s.removeAllRanges();
           s.addRange(r);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, select);
+        } else {
+          select();
         }
       });
     }

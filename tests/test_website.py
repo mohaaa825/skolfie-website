@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import re
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
@@ -305,3 +306,49 @@ def test_security_txt_names_our_inbox_and_has_not_expired():
     expires = datetime.strptime(fields["Expires"], "%Y-%m-%dT%H:%M:%SZ")
     left = expires.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)
     assert timedelta(days=30) < left < timedelta(days=366)
+
+
+def _integrity_tool():
+    spec = importlib.util.spec_from_file_location("integrity", SITE.parent / "tools/integrity.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_every_script_and_stylesheet_has_a_current_hash():
+    """Fix a failure with: python tools/integrity.py"""
+    assert _integrity_tool().update(check=True) == []
+    for page in SITE.rglob("*.html"):
+        tags = re.findall(
+            r'<script\b[^>]*\bsrc=[^>]*>|<link\b[^>]*\brel="stylesheet"[^>]*>',
+            page.read_text(encoding="utf-8"),
+        )
+        assert len(tags) == 3, page
+        for tag in tags:
+            assert re.search(r'\?v=[0-9a-f]{8}" integrity="sha384-[A-Za-z0-9+/]{64}"', tag), tag
+
+
+def test_a_changed_file_gets_a_new_hash_and_a_new_address(tmp_path):
+    tool = _integrity_tool()
+    (tmp_path / "sv").mkdir()
+    script = tmp_path / "a.js"
+    script.write_bytes(b"one")
+    page = tmp_path / "sv" / "index.html"
+    page.write_bytes(b'<script src="../a.js" defer></script>\n')
+    assert tool.update(tmp_path) == ["sv/index.html"]
+    first = page.read_text(encoding="utf-8")
+    assert tool.update(tmp_path, check=True) == []
+    script.write_bytes(b"two")
+    assert tool.update(tmp_path, check=True) == ["sv/index.html"]
+    assert page.read_text(encoding="utf-8") == first  # --check writes nothing
+    tool.update(tmp_path)
+    second = page.read_text(encoding="utf-8")
+    pattern = r'\?v=(\w+)" integrity="([^"]+)"'
+    old, new = re.search(pattern, first).groups(), re.search(pattern, second).groups()
+    assert old[0] != new[0] and old[1] != new[1]
+
+
+def test_new_tab_links_cannot_reach_back():
+    for page in SITE.rglob("*.html"):
+        for tag in re.findall(r'<a\b[^>]*\btarget="_blank"[^>]*>', page.read_text("utf-8")):
+            assert re.search(r'\brel="[^"]*\bnoopener\b', tag), (page, tag)

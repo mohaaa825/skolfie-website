@@ -1,0 +1,3 @@
+# The pages carry hashes of these files, so their bytes must not change on checkout.
+*.css text eol=lf
+*.js text eol=lf
