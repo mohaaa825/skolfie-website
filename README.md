@@ -8,3 +8,7 @@ Check changes locally:
 
     pip install pytest ruff
     ruff check . && pytest -q
+
+After editing `website/styles.css`, `main.js` or `config.js`:
+
+    python tools/integrity.py

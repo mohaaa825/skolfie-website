@@ -43,6 +43,16 @@ lines (the tests check this). Inline `<script>` code and `onclick=` attributes
 are blocked. `.well-known/security.txt` tells researchers where to report a
 problem; renew its `Expires` date once a year.
 
+Each page also lists a SHA-384 hash of its stylesheet and scripts, and the
+browser refuses a file that does not match. After changing `styles.css`,
+`main.js` or `config.js`, run `python tools/integrity.py`. It updates the hash
+and the `?v=` address together, and the tests fail if a page is out of date.
+Hashes of this size also hold up against quantum computers.
+
+Limits: GitHub Pages controls the connection (TLS) and the headers. This repo
+cannot turn on post-quantum TLS or set HSTS. The hashes do not help if someone
+can change the pages themselves. Workflow actions are pinned to a commit.
+
 ## Settings
 
 `config.js` holds `contactEmail` (info@skolfie.se) and `appUrl` (empty).
