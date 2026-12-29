@@ -1,0 +1,4 @@
+Contact: mailto:info@skolfie.se
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: sv, en
+Canonical: https://skolfie.com/.well-known/security.txt

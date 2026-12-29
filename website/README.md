@@ -34,6 +34,15 @@ points at the sitemap.
 
 The header and footer are repeated in every page; change them in all five.
 
+## Security
+
+GitHub Pages can't send security headers, so every page carries the same
+`Content-Security-Policy` meta tag, right after the charset: only our own files
+may load, and scripts can't open connections. A new page needs the same two
+lines (the tests check this). Inline `<script>` code and `onclick=` attributes
+are blocked. `.well-known/security.txt` tells researchers where to report a
+problem; renew its `Expires` date once a year.
+
 ## Settings
 
 `config.js` holds `contactEmail` (info@skolfie.se) and `appUrl` (empty).

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -264,3 +265,43 @@ def test_internal_page_links_match_canonical_urls():
             frag = href.partition("#")[2]
             if frag:
                 assert frag in _page(_site_name(target)).ids, (page, href)
+
+
+def _content_policy(html: str) -> dict[str, list[str]]:
+    found = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html)
+    assert found, "page has no content security policy"
+    # The browser only applies the policy to what comes after it.
+    assert found.start() < min(html.index("<title>"), html.index("<link"), html.index("<script"))
+    parts = [part.split() for part in found.group(1).split(";")]
+    return {name: values for name, *values in parts}
+
+
+def test_every_page_blocks_foreign_scripts_and_connections():
+    """GitHub Pages can't send security headers, so each page carries its own policy."""
+    pages = sorted(path.relative_to(SITE).as_posix() for path in SITE.rglob("*.html"))
+    assert len(pages) == 2 * len(PAGES) + 1
+    policies = [_content_policy(_read(page)) for page in pages]
+    assert all(policy == policies[0] for policy in policies)
+    policy = policies[0]
+    assert policy["default-src"] == ["'none'"]
+    assert policy["script-src"] == ["'self'"]
+    assert "connect-src" not in policy
+    for page in pages:
+        html = _read(page)
+        assert '<meta name="referrer" content="strict-origin-when-cross-origin">' in html, page
+        # Inline scripts would be blocked; data blocks (application/json) are not scripts.
+        for tag in re.findall(r"<script\b[^>]*>", html):
+            assert " src=" in tag or 'type="application/' in tag, (page, tag)
+        assert not re.search(r"<[a-z][^>]*\son[a-z]+=", html), page
+
+
+def test_security_txt_names_our_inbox_and_has_not_expired():
+    """RFC 9116; the test starts failing 30 days before the date has to be renewed."""
+    fields = dict(
+        line.split(": ", 1) for line in _read(".well-known/security.txt").splitlines()
+    )
+    assert fields["Contact"] == "mailto:info@skolfie.se"
+    assert fields["Canonical"] == PUBLIC_URL + ".well-known/security.txt"
+    expires = datetime.strptime(fields["Expires"], "%Y-%m-%dT%H:%M:%SZ")
+    left = expires.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)
+    assert timedelta(days=30) < left < timedelta(days=366)
